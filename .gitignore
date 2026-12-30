@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.json
+!examples/*.json
+*.zip
+node_modules/

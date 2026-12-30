@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mastery Animated Shorts · 1.0</title>
+  <style>
+    @STYLE@
+  </style>
+  <body>
+    <header>
+      <div>
+        <h1>Mastery Animated Shorts</h1>
+        <small>Animation studio &nbsp; / &nbsp; v1.0</small>
+      </div>
+      <div class="row" id="actions">
+        <button id="blank">New</button><button id="open">Open</button><button id="save">Save</button
+        ><button id="srt">SRT</button><button class="hot" id="movie">Export MP4</button
+        ><input hidden id="file" type="file" accept=".json" />
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="row">
+          <h2>Shots</h2>
+          <small id="count"></small>
+        </div>
+        <div id="cards"></div>
+        <button id="add">＋ Shot</button>
+      </aside>
+      <section>
+        <div class="row">
+          <h2 id="title"></h2>
+          <small id="time"></small>
+        </div>
+        <div id="screen">
+          @STAGE@
+          <div id="caption"></div>
+        </div>
+        <div class="row">
+          <button id="play" class="hot">Play</button
+          ><button id="rewind" aria-label="Start over" title="Start over">↤</button
+          ><input
+            id="seek"
+            type="range"
+            min="0"
+            step="1"
+            value="0"
+            aria-label="Playback position"
+          />
+        </div>
+        <small id="placeName"></small><small id="warning" role="status"></small>
+      </section>
+      <article>
+        <nav>
+          <button id="shotTab" aria-pressed="true">Shot</button
+          ><button id="envTab" aria-pressed="false">Setting</button
+          ><button id="castTab" aria-pressed="false">Cast</button
+          ><button id="audioTab" aria-pressed="false">Audio</button>
+        </nav>
+        <div id="editor">
+          <div class="row">
+            <label>On screen<select id="who"></select></label
+            ><label
+              >Seconds<input id="duration" type="number" min=".1" max="600" step=".001" required
+            /></label>
+          </div>
+          <div class="row">
+            <label
+              >Expression<select id="mood">
+                <option>Calm</option>
+                <option>Happy</option>
+                <option>Sad</option>
+                <option>Surprised</option>
+              </select></label
+            ><label
+              >Framing<select id="size">
+                <option>Medium</option>
+                <option>Close-up</option>
+                <option>Wide</option>
+              </select></label
+            >
+          </div>
+          <div class="row">
+            <label
+              >Action<select id="move">
+                <option>Hold</option>
+                <option>Nod</option>
+                <option>Walk in</option>
+                <option>Look down</option>
+              </select></label
+            >
+            <label
+              >End expression<select id="endMood">
+                <option>Same</option>
+                <option>Calm</option>
+                <option>Happy</option>
+                <option>Sad</option>
+                <option>Surprised</option>
+              </select></label
+            >
+          </div>
+          <details id="duet">
+            <summary id="duetName">Second character</summary>
+            <div class="row">
+              <label>On the right<select id="other"></select></label
+              ><label
+                >Expression<select id="otherMood">
+                  <option>Calm</option>
+                  <option>Happy</option>
+                  <option>Sad</option>
+                  <option>Surprised</option>
+                </select></label
+              >
+            </div>
+            <div class="row">
+              <label
+                >Action<select id="otherMove">
+                  <option>Hold</option>
+                  <option>Nod</option>
+                  <option>Walk in</option>
+                  <option>Look down</option>
+                </select></label
+              ><label
+                >Speaking<select id="speaker">
+                  <option>Lead</option>
+                  <option>Second</option>
+                  <option>Narrator</option>
+                </select></label
+              >
+            </div>
+          </details>
+          <label
+            >Caption<textarea id="text" rows="2" placeholder="Leave blank for silence"></textarea>
+          </label>
+          <label>Shot direction<input id="note" placeholder="Add a production note" /></label>
+          <hr />
+          <div class="row">
+            <button id="prev" aria-label="Move earlier">←</button
+            ><button id="next" aria-label="Move later">→</button><button id="copy">Duplicate</button
+            ><button id="del">Delete</button>
+          </div>
+        </div>
+        <div hidden id="soundPanel">
+          <h3>Voiceover</h3>
+          <div class="row">
+            <button id="mic">Record</button><button id="importVoice">Import</button
+            ><button id="noVoice">Remove</button>
+          </div>
+          <input type="file" hidden accept="audio/*" id="voiceFile" />
+          <p id="voiceInfo"></p>
+          <div class="row">
+            <label>Start (s)<input type="number" min="0" max="600" step="0.01" id="delay" /></label
+            ><label>Voice level<input type="range" min="0" max="150" id="voiceLevel" /></label>
+          </div>
+          <button id="fit">Fit shot to voice</button>
+          <hr />
+          <h3>Sound effects</h3>
+          <label
+            >Effect<select id="effect">
+              <option>Weather</option>
+              <option>Silent</option>
+              <option>Steps</option>
+              <option>Knock</option>
+              <option>Phone</option>
+              <option>Custom</option>
+            </select></label
+          >
+          <div class="row">
+            <button id="importFx">Import effect</button><button id="noFx">Remove</button>
+          </div>
+          <input type="file" hidden accept="audio/*" id="fxFile" />
+          <p id="fxInfo"></p>
+          <div class="row">
+            <label
+              >Start (s)<input type="number" min="0" max="600" step="0.01" id="fxDelay" /></label
+            ><label>Effect level<input type="range" min="0" max="150" id="fxLevel" /></label>
+          </div>
+          <p id="mixNote"></p>
+          <button id="listen">Play this shot</button>
+        </div>
+        <div hidden id="env">
+          <div class="row">
+            <label
+              >Lighting<select id="light">
+                <option>Day</option>
+                <option>Sunset</option>
+                <option>Night</option>
+              </select></label
+            ><label
+              >Weather<select id="weather">
+                <option>Clear</option>
+                <option>Drizzle</option>
+                <option>Rain</option>
+              </select></label
+            >
+          </div>
+          <div id="locations" aria-label="Location"></div>
+          <button id="all">Apply setting to all shots</button>
+          <p>
+            Press Play to see rain in motion. Choose Scenery in the Shot tab to hide the character.
+          </p>
+        </div>
+        <div hidden id="cast">
+          <div class="row">
+            <label>Character<select id="person"></select></label><button id="new">＋ New</button>
+          </div>
+          <svg viewBox="-40 -40 80 80" id="avatar"></svg>
+          <label>Name<input id="name" maxlength="32" /></label
+          ><label
+            >Hairstyle<select id="style">
+              <option>Tousled</option>
+              <option>Long</option>
+              <option>Bob</option>
+              <option>Crop</option>
+            </select></label
+          >
+          <div class="row">
+            <label>Skin<input type="color" id="skin" /></label
+            ><label>Hair<input type="color" id="hair" /></label
+            ><label>Shirt<input type="color" id="shirt" /></label>
+          </div>
+          <p>Changes apply to every shot using this character.</p>
+          <button class="hot" id="assign">Use in this shot</button>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <small
+        >Offline · Save your project before closing. Opening a project replaces the current
+        draft.</small
+      >
+    </footer>
+    <dialog id="exportBox">
+      <h2>Export movie</h2>
+      <p id="lengthInfo"></p>
+      <label
+        >Vertical · 30 fps<select id="resolution">
+          <option value="540">540 × 960 · Draft</option>
+          <option value="720">720 × 1280 · HD</option>
+          <option selected value="1080">1080 × 1920 · Full HD</option>
+        </select></label
+      >
+      <label class="row"><input id="burn" type="checkbox" checked /> Include captions</label>
+      <progress hidden id="meter" value="0" max="1"></progress>
+      <p id="result" role="status">Keep this tab open while exporting.</p>
+      <div class="row">
+        <button id="render" class="hot">Create MP4</button
+        ><a class="hot" id="getVideo" hidden download="Mastery.mp4">Save MP4</a
+        ><button id="dismiss">Close</button>
+      </div>
+    </dialog>
+    <dialog id="recBox">
+      <h2 id="recTitle">Recording</h2>
+      <p id="recText"></p>
+      <button class="hot" id="finishRec">Use recording</button>
+      <button id="discardRec">Discard</button>
+    </dialog>
+    <dialog id="loading"><p>Preparing audio…</p></dialog>
+    @SCRIPTS@
+  </body>
+</html>

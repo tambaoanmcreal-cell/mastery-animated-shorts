@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { check } from "./check.mjs";
+const demo = readFileSync(new URL("./demo.srt", import.meta.url), "utf8");
+const clean = demo.replace("01,800", "02,000");
+assert.deepEqual(check(demo, 4), ["Block 2 — Overlaps block 1", "Block 2 — Ends after video"]);
+assert.deepEqual(check(clean, 4.2), []);
+assert.deepEqual(check("\uFEFF" + clean.replaceAll("\n", "\r\n")), []);
+assert.match(check(clean.replace("04,200", "02,000"))[0], /End must/);
+assert.match(check(clean.replace("04,200", "60,001"))[0], /Invalid/);
+assert.match(check(clean.replace("Hinihintay kita.", ""))[0], /Missing/);
+assert.deepEqual(check(""), ["Empty file"]);
+console.log("7 checks passed");

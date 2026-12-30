@@ -1,0 +1,93 @@
+{
+  "version": 4,
+  "cast": [
+    {
+      "name": "Gab",
+      "skin": "#e9a678",
+      "hair": "#242132",
+      "shirt": "#f2f0ee",
+      "style": "Tousled"
+    },
+    {
+      "name": "Lia",
+      "skin": "#f6bd92",
+      "hair": "#482c35",
+      "shirt": "#b396df",
+      "style": "Long"
+    }
+  ],
+  "scenes": [
+    {
+      "ms": 3000,
+      "note": "Lia spots Gab at sunset",
+      "text": "Gab, bakit nandito ka pa?",
+      "who": 1,
+      "mood": "Surprised",
+      "size": "Wide",
+      "place": "Waiting shed",
+      "light": "Sunset",
+      "weather": "Drizzle",
+      "other": 0,
+      "move": "Hold",
+      "otherMove": "Walk in",
+      "otherMood": "Happy",
+      "speaker": "Lead",
+      "endMood": "Calm",
+      "voice": null,
+      "delay": 0,
+      "voiceLevel": 100,
+      "effect": "Weather",
+      "fx": null,
+      "fxDelay": 0,
+      "fxLevel": 85
+    },
+    {
+      "ms": 2500,
+      "note": "Gab smiles",
+      "text": "Hinihintay kita.",
+      "who": 0,
+      "mood": "Calm",
+      "size": "Close-up",
+      "place": "Waiting shed",
+      "light": "Sunset",
+      "weather": "Drizzle",
+      "other": -1,
+      "move": "Nod",
+      "otherMove": "Hold",
+      "otherMood": "Calm",
+      "speaker": "Lead",
+      "endMood": "Happy",
+      "voice": null,
+      "delay": 0,
+      "voiceLevel": 100,
+      "effect": "Weather",
+      "fx": null,
+      "fxDelay": 0,
+      "fxLevel": 85
+    },
+    {
+      "ms": 3500,
+      "note": "Hold on Gab",
+      "text": "Akala ko sabay tayong uuwi.",
+      "who": 0,
+      "mood": "Calm",
+      "size": "Medium",
+      "place": "Waiting shed",
+      "light": "Sunset",
+      "weather": "Drizzle",
+      "other": -1,
+      "move": "Look down",
+      "otherMove": "Hold",
+      "otherMood": "Calm",
+      "speaker": "Lead",
+      "endMood": "Sad",
+      "voice": null,
+      "delay": 0,
+      "voiceLevel": 100,
+      "effect": "Weather",
+      "fx": null,
+      "fxDelay": 0,
+      "fxLevel": 85
+    }
+  ]
+}
